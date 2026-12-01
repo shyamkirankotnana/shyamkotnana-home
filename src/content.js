@@ -202,8 +202,8 @@ export const content = {
     // Any field left as '' (empty) is hidden from the page automatically.
     github: 'https://github.com/shyamkirankotnana',
     digitalVeda: 'https://digitalveda.in/',
-    email: '',
-    linkedin: '',
+    email: 'shyamkiran.kotnana@gmail.com',
+    linkedin: 'https://www.linkedin.com/in/shyamkirankotnana',
     instagram: '',
     whatsapp: '',
   },
