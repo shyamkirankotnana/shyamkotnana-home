@@ -1,0 +1,40 @@
+# Renders the share image public/og.png from the built site (hero text + the hand-drawn city map).
+# Run it from the Actions tab after changing the hero text or the map.
+name: Render share image
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  og:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build
+      - name: Render og.png
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq pngquant
+          npm install --no-save --no-audit --no-fund playwright@1.49.1
+          npx playwright install --with-deps chromium
+          (cd dist && python3 -m http.server 4173 >/dev/null 2>&1 &)
+          sleep 2
+          node scripts/og.mjs "http://localhost:4173/?nowebgl=1" public/og.png
+          pngquant --force --quality 65-90 --output public/og.png public/og.png || true
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add public/og.png
+          if git diff --cached --quiet; then echo "No changes"; exit 0; fi
+          git commit -m "Render public/og.png"
+          git pull --rebase
+          git push
