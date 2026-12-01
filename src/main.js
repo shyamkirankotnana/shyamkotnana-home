@@ -248,6 +248,23 @@ if (!reducedMotion) {
   });
 }
 
+// Player profile counters
+$$('.stat__num[data-count]').forEach((el) => {
+  if (reducedMotion) return;
+  const total = Number(el.dataset.count);
+  const suffix = el.dataset.suffix || '';
+  el.textContent = '0' + suffix;
+  ScrollTrigger.create({
+    trigger: el,
+    start: 'top 90%',
+    once: true,
+    onEnter: () => {
+      const n = { v: 0 };
+      animate(n, { v: total, duration: 1400, ease: 'outExpo', onUpdate: () => (el.textContent = Math.round(n.v) + suffix) });
+    },
+  });
+});
+
 // Arcade keys squash on press and spring back
 if (!reducedMotion) {
   document.addEventListener('pointerdown', (e) => {

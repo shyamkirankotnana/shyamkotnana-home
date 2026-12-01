@@ -5,7 +5,7 @@ export const content = {
   seo: {
     title: 'Shyamkiran Kotnana · Tech for market research, websites, AI video and free tools',
     description:
-      'Shyamkiran Kotnana builds tech for market research agencies, websites and local SEO for businesses, AI videos through Digital Veda, and free tools for everyone. Based in Mumbai.',
+      'Shyamkiran Kotnana: 15+ years across software delivery and digital marketing. Tech for market research agencies, websites and local SEO, AI videos and training through Digital Veda, and free tools for everyone. Based in Mumbai.',
     url: 'https://shyamkotnana.com/',
     image: 'https://shyamkotnana.com/og.png',
     name: 'Shyamkiran Kotnana',
@@ -72,9 +72,34 @@ export const content = {
     enter: 'ENTER',
   },
 
+  about: {
+    title: 'PLAYER PROFILE',
+    line: '15+ years across software delivery and digital marketing. Founding partner of Digitalveda Marketing Concepts since 2017.',
+    stats: [
+      { value: 45, suffix: '+', label: 'clients' },
+      { value: 39, suffix: '', label: 'websites built' },
+      { value: 114, suffix: '+', label: 'students trained' },
+    ],
+    historyTitle: 'LEVEL HISTORY',
+    // Newest first.
+    history: [
+      { org: 'Digitalveda Marketing Concepts LLP', role: 'Founding Partner', when: 'June 2017 to now' },
+      { org: 'Mowbly', role: 'Release and Delivery Manager', when: 'Jan 2016 to May 2017' },
+      { org: 'Virtusa', role: 'Release Manager', when: 'Nov 2015 to Jan 2016' },
+      { org: 'Cordys (OpenText)', role: 'Situation Manager / Team Lead', when: 'May 2012 to Jul 2015' },
+      { org: 'Accenture Technology Solutions', role: 'Software Engineer', when: 'Apr 2008 to May 2012' },
+    ],
+    badgesTitle: 'BADGES',
+    badges: ['PRINCE2 Practitioner', 'ITIL V3 Foundation', 'SCJP', 'Knowledge-Centered Support'],
+    education: [
+      { title: 'MBA (HRM)', place: 'Vinayaka Mission\u2019s Research Foundation', years: '2010-2012' },
+      { title: 'B.Sc. Statistics, Mathematics and Computer Science', place: 'Andhra University', years: '2004-2007' },
+    ],
+  },
+
   work: {
     title: 'WHAT I DO',
-    intro: 'Three things, done properly.',
+    intro: 'Four things, done properly.',
     cards: [
       {
         title: 'Tech for market research',
@@ -87,6 +112,10 @@ export const content = {
       {
         title: 'AI video and content',
         text: 'Promo films, reels and posters made with AI video tools, for local businesses.',
+      },
+      {
+        title: 'Training',
+        text: 'Digital marketing and AI-for-marketing training for students, colleges and teams.',
       },
     ],
   },

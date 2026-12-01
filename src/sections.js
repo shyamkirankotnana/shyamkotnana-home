@@ -29,7 +29,13 @@ export function renderHead({ seo, contact }) {
         name: seo.name,
         url: seo.url,
         image: seo.image,
-        jobTitle: 'Builder of useful things',
+        jobTitle: 'Founding Partner, Digitalveda Marketing Concepts',
+        worksFor: { '@type': 'Organization', name: 'Digitalveda Marketing Concepts', url: contact.digitalVeda },
+        alumniOf: [
+          { '@type': 'CollegeOrUniversity', name: 'Andhra University' },
+          { '@type': 'CollegeOrUniversity', name: 'Vinayaka Mission\u2019s Research Foundation' },
+        ],
+        knowsAbout: ['SEO', 'Local SEO', 'Digital marketing training', 'Market research technology', 'AI video'],
         homeLocation: { '@type': 'Place', name: 'Mumbai, India' },
         sameAs: [contact.github, contact.digitalVeda, contact.linkedin, contact.instagram].filter(Boolean),
       },
@@ -117,15 +123,56 @@ function renderCity({ districts, tour, hero }) {
 </section>`;
 }
 
+function renderAbout(a) {
+  return `<section class="section section--paper section--about" id="about">
+  <div class="wrap">
+    <h2 class="title" data-pop>${esc(a.title)}</h2>
+    <p class="section__intro" data-pop>${esc(a.line)}</p>
+    <ul class="stats">
+      ${a.stats
+        .map(
+          (s, i) => `<li class="stat" style="--tilt:${tilt(i)}deg" data-pop>
+        <span class="stat__num" data-count="${Number(s.value)}" data-suffix="${esc(s.suffix)}">${Number(s.value)}${esc(s.suffix)}</span>
+        <span class="stat__label">${esc(s.label)}</span>
+      </li>`,
+        )
+        .join('')}
+    </ul>
+    <h3 class="subtitle" data-pop>${esc(a.historyTitle)}</h3>
+    <ol class="levels">
+      ${a.history
+        .map(
+          (h, i) => `<li class="level${i === 0 ? ' level--now' : ''}" data-pop>
+        <span class="level__tag">LVL ${a.history.length - i}</span>
+        <strong class="level__org">${esc(h.org)}</strong>
+        <span class="level__role">${esc(h.role)}</span>
+        <span class="level__when">${esc(h.when)}</span>
+      </li>`,
+        )
+        .join('')}
+    </ol>
+    <h3 class="subtitle" data-pop>${esc(a.badgesTitle)}</h3>
+    <ul class="badges">
+      ${a.badges.map((b, i) => `<li class="badge" style="--tilt:${tilt(i + 2)}deg" data-pop>${esc(b)}</li>`).join('')}
+      ${a.education
+        .map(
+          (e, i) => `<li class="badge badge--edu" style="--tilt:${tilt(i + 5)}deg" data-pop><strong>${esc(e.title)}</strong><span>${esc(e.place)} \u00b7 ${esc(e.years)}</span></li>`,
+        )
+        .join('')}
+    </ul>
+  </div>
+</section>`;
+}
+
 function renderWork(w) {
   return `<section class="section section--paper" id="work" data-district-section="work">
   <div class="wrap">
     <h2 class="title" data-pop>${esc(w.title)}</h2>
     <p class="section__intro" data-pop>${esc(w.intro)}</p>
-    <div class="grid grid--3">
+    <div class="grid ${w.cards.length === 4 ? 'grid--2 grid--4' : 'grid--3'}">
       ${w.cards
         .map(
-          (c, i) => `<article class="card card--${['sky', 'flamingo', 'lagoon'][i % 3]}" style="--tilt:${tilt(i)}deg" data-pop>
+          (c, i) => `<article class="card card--${['sky', 'flamingo', 'lagoon', 'mango'][i % 4]}" style="--tilt:${tilt(i)}deg" data-pop>
         <span class="card__num">0${i + 1}</span>
         <h3>${esc(c.title)}</h3>
         <p>${esc(c.text)}</p>
@@ -252,6 +299,7 @@ export function renderBody(c) {
 ${renderHero(c.hero)}
 <main id="main">
 ${renderCity(c)}
+${renderAbout(c.about)}
 ${renderWork(c.work)}
 ${renderCases(c.cases)}
 ${renderLab(c.lab)}

@@ -67,6 +67,11 @@ export async function runSelftest({ content, createCityMap, cityReady, forceNoWe
     if (stage.kind === '3d') check('3D scene under 60k triangles', stage.triangles < 60000, String(Math.round(stage.triangles)));
   }
 
+  const levels = document.querySelectorAll('#about .level');
+  check('Level history has 5 entries', levels.length === 5 && content.about.history.length === 5, String(levels.length));
+  check('Player profile has 3 counters', document.querySelectorAll('#about .stat__num[data-count]').length === 3);
+  check('Badges render', document.querySelectorAll('#about .badge').length === content.about.badges.length + content.about.education.length);
+  check('What I do has 4 cards', document.querySelectorAll('#work .card').length === 4);
   const passed = results.filter((r) => r.ok).length;
   const summary = `SELFTEST ${passed === results.length ? 'PASS' : 'FAIL'} ${passed}/${results.length}`;
   let out = document.getElementById('selftest');
